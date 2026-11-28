@@ -11,39 +11,64 @@ body { background: #0a0a1a; color: #fff; font-family: 'Segoe UI', sans-serif; mi
 .header h1 { font-size: 24px; color: #7c7cff; }
 .header p { color: #aaa; font-size: 13px; margin-top: 5px; }
 .container { padding: 20px; max-width: 600px; margin: 0 auto; }
-.server-card { background: #1a1a2e; border: 1px solid #2d2d5e; border-radius: 12px; padding: 15px; margin-bottom: 15px; cursor: pointer; transition: all 0.3s; }
+.server-card { background: #1a1a2e; border: 1px solid #2d2d5e; border-radius: 12px; padding: 15px; margin-bottom: 15px; transition: all 0.3s; }
 .server-card:hover { border-color: #4a4aff; transform: translateY(-2px); }
-.server-card.active { border-color: #00ff88; background: #0d1f0d; }
-.server-top { display: flex; align-items: center; gap: 12px; }
+.server-top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
 .flag { font-size: 32px; }
 .server-info h3 { font-size: 16px; color: #fff; }
 .server-info p { font-size: 12px; color: #888; margin-top: 3px; }
 .badge { margin-left: auto; background: #1a2e1a; padding: 4px 10px; border-radius: 20px; font-size: 11px; color: #00ff88; }
-.btn-copy { width: 100%; margin-top: 12px; padding: 10px; background: linear-gradient(135deg, #4a4aff, #7c7cff); border: none; border-radius: 8px; color: #fff; font-size: 14px; cursor: pointer; display: none; }
-.server-card.active .btn-copy { display: block; }
+.btn-open {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #00c853, #00ff88);
+  border: none;
+  border-radius: 8px;
+  color: #000;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  margin-bottom: 8px;
+}
+.btn-copy {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  background: linear-gradient(135deg, #4a4aff, #7c7cff);
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  text-align: center;
+}
 .sub-box { background: #1a1a2e; border: 1px solid #2d2d5e; border-radius: 12px; padding: 15px; margin-bottom: 20px; }
 .sub-box h3 { color: #7c7cff; margin-bottom: 10px; font-size: 14px; }
 .sub-url { background: #0a0a1a; border: 1px solid #2d2d5e; border-radius: 8px; padding: 10px; font-size: 11px; color: #aaa; word-break: break-all; margin-bottom: 10px; }
 .btn-sub { width: 100%; padding: 10px; background: linear-gradient(135deg, #ff4a4a, #ff7c7c); border: none; border-radius: 8px; color: #fff; font-size: 14px; cursor: pointer; }
 .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: #00ff88; color: #000; padding: 10px 20px; border-radius: 20px; font-size: 13px; display: none; z-index: 999; font-weight: bold; }
+.note { font-size: 11px; color: #666; text-align: center; margin-top: 5px; }
 </style>
 </head>
 <body>
 
 <div class="header">
   <h1>🔐 VPN Panel</h1>
-  <p>Hysteria2 Free Servers · Free Fire Optimized</p>
+  <p>Hysteria2 · Free Fire Optimized · Auto Connect</p>
 </div>
 
 <div class="container">
 
   <div class="sub-box">
-    <h3>📋 Subscription URL</h3>
+    <h3>📡 Subscription URL (ສຳລັບ HApp)</h3>
     <div class="sub-url" id="subUrl"></div>
-    <button class="btn-sub" onclick="copySubUrl()">📋 Copy Sub URL ໃສ່ HApp</button>
+    <button class="btn-sub" onclick="copySubUrl()">📋 Copy Sub URL</button>
   </div>
 
-  <h3 style="color:#aaa; font-size:13px; margin-bottom:12px;">🌍 ເລືອກ Server</h3>
+  <h3 style="color:#aaa; font-size:13px; margin-bottom:12px;">🌍 ເລືອກ Server — ກົດເພື່ອເປີດ HApp ອັດຕະໂນມັດ</h3>
   <div id="serverList"></div>
 
 </div>
@@ -55,6 +80,7 @@ const servers = [
   {
     flag: "🇫🇷",
     country: "France",
+    city: "Paris",
     ip: "62.210.124.146",
     port: 22000,
     sni: "www.microsoft.com",
@@ -67,50 +93,75 @@ function buildURI(s) {
   return `hysteria2://${s.password}@${s.ip}:${s.port}?insecure=${s.insecure}&sni=${s.sni}#${s.flag}${s.country}`;
 }
 
+function openInHApp(i) {
+  const uri = buildURI(servers[i]);
+  // Try multiple deep link formats for HApp
+  const deepLinks = [
+    `happ://add?config=${encodeURIComponent(uri)}`,
+    `hiddify://import?url=${encodeURIComponent(uri)}`,
+    `v2rayng://install-config?url=${encodeURIComponent(uri)}`
+  ];
+  
+  // Try HApp deep link first
+  window.location.href = deepLinks[0];
+  
+  // Fallback: copy to clipboard after 1s
+  setTimeout(() => {
+    navigator.clipboard.writeText(uri).then(() => {
+      toast('📋 Copied! ເປີດ HApp → + → Paste');
+    });
+  }, 1000);
+}
+
+function copyURI(i, e) {
+  e.stopPropagation();
+  const uri = buildURI(servers[i]);
+  navigator.clipboard.writeText(uri).then(() => {
+    toast('✅ Copied! ວາງໃສ່ HApp ໄດ້ເລີຍ');
+  });
+}
+
 function render() {
   const list = document.getElementById('serverList');
   servers.forEach((s, i) => {
     const div = document.createElement('div');
     div.className = 'server-card';
-    div.id = 'card-' + i;
     div.innerHTML = `
       <div class="server-top">
         <div class="flag">${s.flag}</div>
         <div class="server-info">
-          <h3>${s.country}</h3>
+          <h3>${s.country} · ${s.city}</h3>
           <p>Hysteria2 · Port ${s.port}</p>
         </div>
-        <div class="badge">FREE</div>
+        <div class="badge">🟢 FREE</div>
       </div>
-      <button class="btn-copy" onclick="copyURI(${i})">📋 Copy URI ໃສ່ HApp</button>
+      <button class="btn-open" onclick="openInHApp(${i})">
+        🚀 ກົດເພື່ອເປີດໃນ HApp
+      </button>
+      <button class="btn-copy" onclick="copyURI(${i}, event)">
+        📋 Copy URI
+      </button>
+      <p class="note">ຖ້າ HApp ບໍ່ເປີດ → ກົດ Copy URI ແລ້ວ paste ໃສ່ HApp</p>
     `;
-    div.onclick = function(e) {
-      if (e.target.tagName === 'BUTTON') return;
-      document.querySelectorAll('.server-card').forEach(c => c.classList.remove('active'));
-      div.classList.add('active');
-    };
     list.appendChild(div);
   });
 }
 
-function copyURI(i) {
-  const uri = buildURI(servers[i]);
-  navigator.clipboard.writeText(uri).then(() => toast('✅ Copied! ວາງໃສ່ HApp ໄດ້ເລີຍ'));
-}
-
 function copySubUrl() {
-  const url = window.location.origin + window.location.pathname.replace('index.html','') + 'sub.txt';
-  navigator.clipboard.writeText(url).then(() => toast('✅ Sub URL Copied!'));
+  const url = window.location.origin + '/sub.txt';
+  navigator.clipboard.writeText(url).then(() => {
+    toast('✅ Sub URL Copied!');
+  });
 }
 
 function toast(msg) {
   const t = document.getElementById('toast');
   t.innerText = msg;
   t.style.display = 'block';
-  setTimeout(() => t.style.display = 'none', 2500);
+  setTimeout(() => t.style.display = 'none', 3000);
 }
 
-document.getElementById('subUrl').innerText = window.location.origin + window.location.pathname.replace('index.html','') + 'sub.txt';
+document.getElementById('subUrl').innerText = window.location.origin + '/sub.txt';
 render();
 </script>
 </body>
