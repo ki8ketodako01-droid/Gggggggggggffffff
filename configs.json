@@ -1,0 +1,104 @@
+{
+  "servers": [
+    {
+      "id": 1,
+      "flag": "🇫🇷",
+      "country": "France",
+      "city": "Paris",
+      "protocol": "Hysteria2",
+      "ip": "62.210.124.146",
+      "port": 22000,
+      "sni": "www.microsoft.com",
+      "password": "dongtaiwang.com",
+      "insecure": true,
+      "status": "online",
+      "ping": 120,
+      "uri": "hysteria2://dongtaiwang.com@62.210.124.146:22000?insecure=1&sni=www.microsoft.com#🇫🇷France"
+    }
+  ],
+  "freefire_servers": [
+    {
+      "domain": "loginbp.ppmainecoonghj.com",
+      "ip": "148.222.66.1",
+      "port": 443,
+      "type": "Login Server"
+    },
+    {
+      "domain": "clientbp.ppmainecoonghj.com",
+      "ip": "148.222.66.25",
+      "port": 443,
+      "type": "Game Server"
+    },
+    {
+      "domain": "core-ak.freefiremobile.com",
+      "ip": "23.32.91.41",
+      "port": 443,
+      "type": "Core Server"
+    },
+    {
+      "domain": "gin.freefiremobile.com",
+      "ip": "202.81.96.7",
+      "port": 443,
+      "type": "Game Server"
+    },
+    {
+      "domain": "thevent.ggblueshark.com",
+      "ip": "148.222.85.44",
+      "port": 443,
+      "type": "Event Server"
+    },
+    {
+      "domain": "version.ggwhitehawk.com",
+      "ip": "202.81.119.3",
+      "port": 443,
+      "type": "Version Server"
+    },
+    {
+      "domain": "dl.castle.freefiremobile.com",
+      "ip": "23.32.91.51",
+      "port": 443,
+      "type": "Download Server"
+    },
+    {
+      "domain": "dl.ak.freefiremobile.com",
+      "ip": "23.200.143.5",
+      "port": 443,
+      "type": "Download Server"
+    },
+    {
+      "domain": "thevent.ggblueshark.com",
+      "ip": "148.222.85.44",
+      "port": 443,
+      "type": "Event Server"
+    }
+  ],
+  "routing": {
+    "freefire_direct_ips": [
+      "148.222.66.1",
+      "148.222.66.25",
+      "148.222.85.44",
+      "148.222.85.37",
+      "148.222.85.30",
+      "202.81.96.7",
+      "202.81.119.3",
+      "23.32.91.41",
+      "23.32.91.51",
+      "23.200.143.5"
+    ],
+    "freefire_domains": [
+      "domain:freefiremobile.com",
+      "domain:ppmainecoonghj.com",
+      "domain:garena.com",
+      "domain:garenanow.com",
+      "domain:ggwhitehawk.com",
+      "domain:ggblueshark.com",
+      "domain:wildflamestudio.com",
+      "domain:appsflyersdk.com"
+    ]
+  },
+  "subscription": {
+    "name": "VPN Panel Free - Free Fire Optimized",
+    "version": "2.0",
+    "updated": "2026-11-28"
+  }
+}
